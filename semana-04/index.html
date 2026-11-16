@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnología y Sociedad · Semana 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/presentacion.css">
+  <script src="../assets/tema.js"></script>
+  <style>
+    .diagrama text { font-family: var(--f-texto); }
+    .tabla.compacta { font-size: calc(var(--u) * 2.75); }
+    .tabla.compacta td { padding-top: calc(var(--u) * 0.55); padding-bottom: calc(var(--u) * 0.55); }
+    .botones-colab { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2.4); }
+    .botones-colab a { display: inline-block; padding: calc(var(--u) * 1.4) calc(var(--u) * 2.6); border-radius: calc(var(--u) * 1); background: var(--guinda); color: #FFFFFF; font-weight: 800; text-decoration: none; font-size: calc(var(--u) * 3.2); }
+    .matriz td { text-align: center; }
+  </style>
+</head>
+<body data-curso="tecnologia-sociedad" data-formato="laboratorio" data-trabajo
+      data-bloque2="Notebook 1: supervisado" data-corto2="Supervisado"
+      data-bloque4="Notebook 2: no supervisado" data-corto4="No supervisado">
+<div class="barra-lectura">
+  <a href="../index.html">Volver al curso</a>
+  <button type="button" class="boton" data-alternar-tema>Modo oscuro</button>
+</div>
+<main class="escenario">
+
+  <section class="diapositiva portada">
+    <div class="portada-panel">
+      <span>Semana</span>
+      <span class="semana-numero">4</span>
+      <span>de 7</span>
+    </div>
+    <div class="portada-texto">
+      <p class="curso">Tecnología y Sociedad</p>
+      <h1>Taller de IA: del dato a la decisión</h1>
+      <p class="objetivo">Entrenar una red neuronal y agrupar países en Colab, leer sus métricas y discutir qué decisiones no deberían quedar solo en manos de la máquina.</p>
+      <p class="fecha">Miércoles 18 de noviembre · 19:00</p>
+      <div class="recorrido-completo"></div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Plan de hoy</h2>
+    <ol class="plan">
+      <li data-bloque="puente">Abrimos Colab y vemos la pista del Aprendizaje Práctico.</li>
+      <li data-bloque="notebook1">Una red neuronal decide si un tumor es maligno. ¿Qué error es peor?</li>
+      <li data-bloque="trabajo">Aprendizaje Autónomo 2: qué entregar y cómo se califica.</li>
+      <li data-bloque="notebook2">K-Means agrupa 142 países. ¿Repartirías ayuda con esos grupos?</li>
+      <li data-bloque="cierre">IA estrecha frente a IA general y más notebooks para practicar.</li>
+    </ol>
+  </section>
+
+  <!-- ============ PUENTE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="puente">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Abre Colab mientras empezamos: lo usamos toda la sesión.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Para el Aprendizaje Práctico de este domingo</h2>
+    <p class="pista">Esta semana el cuestionario pide dos temas. El aprendizaje profundo: qué es, sus capas, los tipos de redes y su historia (quién y en qué año). Y la diferencia entre la IA estrecha y la general: su definición, autonomía, conciencia, ventajas, aplicaciones y los temores que despierta. Todo aparece hoy en el taller.</p>
+    <p class="nota">Una pista, no la pregunta. El cuestionario vence el domingo 22 de noviembre.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Abre los dos notebooks</h2>
+    <div class="botones-colab">
+      <a href="https://colab.research.google.com/github/carlosandresat/uide-tecnologia-sociedad-online/blob/main/semana-04/ejemplos/cancer-mama.ipynb">Notebook 1 · Cáncer de mama</a>
+      <a href="https://colab.research.google.com/github/carlosandresat/uide-tecnologia-sociedad-online/blob/main/semana-04/ejemplos/paises.ipynb">Notebook 2 · Agrupar países</a>
+    </div>
+    <ol>
+      <li>Inicia sesión con tu cuenta de Google.</li>
+      <li>En Colab, ve a <strong>Archivo → Guardar una copia en Drive</strong>.</li>
+      <li>Ejecuta las celdas en orden con ▶ (o Mayús + Enter). <strong>No necesitas entender cada línea</strong>: lo importante es el proceso.</li>
+    </ol>
+    <p class="nota">Los enlaces también están en el sitio del curso. Si no tienes computadora a mano, sigue la pantalla compartida: los resultados están en las diapositivas.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>El proceso de la IA, de principio a fin</h2>
+    <figure class="diagrama">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Seis pasos en fila: datos, separar, entrenar, predecir, evaluar e interpretar." style="width:100%;height:auto;max-height:calc(var(--u) * 34);display:block">
+        <g data-paso="1"><rect x="4" y="40" width="148" height="96" rx="10" style="fill:var(--caja-diagrama)"/><text x="78" y="82" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:22px;font-weight:900">1 Datos</text><text x="78" y="110" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:15px">ejemplos reales</text></g>
+        <g data-paso="2"><rect x="171" y="40" width="148" height="96" rx="10" style="fill:var(--caja-diagrama)"/><text x="245" y="82" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:22px;font-weight:900">2 Separar</text><text x="245" y="110" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:15px">entrenar y probar</text></g>
+        <g data-paso="3"><rect x="338" y="40" width="148" height="96" rx="10" style="fill:var(--caja-diagrama)"/><text x="412" y="82" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:22px;font-weight:900">3 Entrenar</text><text x="412" y="110" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:15px">el modelo aprende</text></g>
+        <g data-paso="4"><rect x="505" y="40" width="148" height="96" rx="10" style="fill:var(--caja-diagrama)"/><text x="579" y="82" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:22px;font-weight:900">4 Predecir</text><text x="579" y="110" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:15px">datos nunca vistos</text></g>
+        <g data-paso="5"><rect x="672" y="40" width="148" height="96" rx="10" style="fill:var(--caja-diagrama)"/><text x="746" y="82" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:22px;font-weight:900">5 Evaluar</text><text x="746" y="110" text-anchor="middle" style="fill:var(--texto-caja-diagrama);font-size:15px">métricas</text></g>
+        <g data-paso="6"><rect x="839" y="40" width="157" height="96" rx="10" style="fill:var(--guinda);stroke:var(--dorado);stroke-width:4"/><text x="917" y="82" text-anchor="middle" style="fill:#FFFFFF;font-size:22px;font-weight:900">6 Interpretar</text><text x="917" y="110" text-anchor="middle" style="fill:#FFFFFF;font-size:15px">y decidir</text></g>
+        <text x="500" y="200" text-anchor="middle" data-paso="6" style="fill:var(--tinta);font-size:21px">El paso 6 lo hacen las personas: el modelo no sabe qué significan sus errores.</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ============ NOTEBOOK 1 · SUPERVISADO ============ -->
+
+  <section class="diapositiva bloque" data-bloque="notebook1">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Una red neuronal aprende de 569 diagnósticos reales de cáncer de mama.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Aprendizaje profundo</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>Es un tipo de <mark>aprendizaje automático</mark> que procesa los datos con una <mark>red neuronal inspirada en la biología</mark>: funciona de forma parecida a las conexiones biológicas del cerebro, aunque no es igual.</span></li>
+      <li data-paso="2"><span>Toda red tiene una <strong>capa de entrada</strong> y una <strong>capa de salida</strong>. Las profundas añaden varias <mark>capas ocultas</mark>. Con más de tres capas en total, ya se considera aprendizaje profundo.</span></li>
+      <li data-paso="3"><span>Tipos de redes: <strong>CNN</strong> (convolucionales, para imágenes), <strong>RNN</strong> (recurrentes, para secuencias como el texto o la voz) y <strong>LSTM</strong> (<em>long short-term memory</em>, que el texto llama «memoria de largo plazo»: una red recurrente que recuerda durante más tiempo).</span></li>
+      <li data-paso="4"><span>Aprende de muchos datos, a menudo no estructurados (videos, audios, correos), y necesita mucha potencia de cómputo.</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Nuestra red: cuatro capas</h2>
+    <figure class="diagrama">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="Red neuronal con una capa de entrada de 30 medidas, dos capas ocultas de 16 y 8 neuronas y una salida con la probabilidad de que el tumor sea maligno." style="width:100%;height:auto;max-height:calc(var(--u) * 56);display:block">
+        <g style="stroke:var(--regla);stroke-width:1.2">
+          <g data-paso="2">
+            <line x1="140" y1="70" x2="420" y2="60"/><line x1="140" y1="70" x2="420" y2="180"/><line x1="140" y1="70" x2="420" y2="300"/>
+            <line x1="140" y1="150" x2="420" y2="60"/><line x1="140" y1="150" x2="420" y2="120"/><line x1="140" y1="150" x2="420" y2="240"/>
+            <line x1="140" y1="230" x2="420" y2="120"/><line x1="140" y1="230" x2="420" y2="180"/><line x1="140" y1="230" x2="420" y2="300"/>
+            <line x1="140" y1="310" x2="420" y2="60"/><line x1="140" y1="310" x2="420" y2="240"/><line x1="140" y1="310" x2="420" y2="300"/>
+            <line x1="420" y1="60" x2="680" y2="100"/><line x1="420" y1="60" x2="680" y2="200"/><line x1="420" y1="120" x2="680" y2="150"/><line x1="420" y1="120" x2="680" y2="250"/>
+            <line x1="420" y1="180" x2="680" y2="100"/><line x1="420" y1="180" x2="680" y2="250"/><line x1="420" y1="240" x2="680" y2="150"/><line x1="420" y1="240" x2="680" y2="200"/>
+            <line x1="420" y1="300" x2="680" y2="200"/><line x1="420" y1="300" x2="680" y2="250"/>
+          </g>
+          <g data-paso="3">
+            <line x1="680" y1="100" x2="880" y2="175"/><line x1="680" y1="150" x2="880" y2="175"/><line x1="680" y1="200" x2="880" y2="175"/><line x1="680" y1="250" x2="880" y2="175"/>
+          </g>
+        </g>
+        <g data-paso="1">
+          <circle cx="140" cy="70" r="20" style="fill:var(--caja-diagrama)"/><circle cx="140" cy="150" r="20" style="fill:var(--caja-diagrama)"/><circle cx="140" cy="230" r="20" style="fill:var(--caja-diagrama)"/><circle cx="140" cy="310" r="20" style="fill:var(--caja-diagrama)"/>
+          <text x="140" y="358" text-anchor="middle" style="fill:var(--tinta);font-size:19px;font-weight:800">Entrada: 30 medidas</text>
+          <text x="140" y="382" text-anchor="middle" style="fill:var(--tinta-suave);font-size:16px">radio, textura, área…</text>
+        </g>
+        <g data-paso="2">
+          <circle cx="420" cy="60" r="18" style="fill:var(--acento)"/><circle cx="420" cy="120" r="18" style="fill:var(--acento)"/><circle cx="420" cy="180" r="18" style="fill:var(--acento)"/><circle cx="420" cy="240" r="18" style="fill:var(--acento)"/><circle cx="420" cy="300" r="18" style="fill:var(--acento)"/>
+          <circle cx="680" cy="100" r="18" style="fill:var(--acento)"/><circle cx="680" cy="150" r="18" style="fill:var(--acento)"/><circle cx="680" cy="200" r="18" style="fill:var(--acento)"/><circle cx="680" cy="250" r="18" style="fill:var(--acento)"/>
+          <text x="420" y="358" text-anchor="middle" style="fill:var(--tinta);font-size:19px;font-weight:800">Oculta 1: 16 neuronas</text>
+          <text x="680" y="358" text-anchor="middle" style="fill:var(--tinta);font-size:19px;font-weight:800">Oculta 2: 8 neuronas</text>
+          <text x="550" y="22" text-anchor="middle" style="fill:var(--tinta-suave);font-size:16px">(se dibujan solo algunas neuronas y conexiones)</text>
+        </g>
+        <g data-paso="3">
+          <circle cx="880" cy="175" r="24" style="fill:var(--guinda);stroke:var(--dorado);stroke-width:4"/>
+          <text x="880" y="240" text-anchor="middle" style="fill:var(--tinta);font-size:19px;font-weight:800">Salida</text>
+          <text x="880" y="264" text-anchor="middle" style="fill:var(--tinta-suave);font-size:16px">probabilidad</text>
+          <text x="880" y="286" text-anchor="middle" style="fill:var(--tinta-suave);font-size:16px">de maligno</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Los datos y la separación</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>569 tumores reales</h3>
+        <p>Medidos a partir de imágenes de biopsias en la Universidad de Wisconsin (1995). Cada uno tiene 30 medidas y el diagnóstico de un médico: <strong>212 malignos</strong> y <strong>357 benignos</strong>.</p>
+        <p class="nota">El diagnóstico es la etiqueta: por eso es aprendizaje <mark>supervisado</mark>.</p>
+      </div>
+      <div data-paso="1">
+        <h3>Entrenar y probar</h3>
+        <table class="tabla">
+          <tbody>
+            <tr><td>Entrenamiento</td><td class="resultado">426 tumores</td></tr>
+            <tr><td>Prueba</td><td class="resultado">143 tumores</td></tr>
+          </tbody>
+        </table>
+        <p>La red aprende con 426 y la evaluamos con 143 que nunca vio. Evaluarla con los mismos datos sería como dar un examen con las preguntas ya estudiadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿Qué tan bien le fue? (umbral 50 %)</h2>
+    <div class="dos-columnas">
+      <table class="tabla matriz">
+        <thead><tr><th>Real ↓ · La red dice →</th><th>Benigno</th><th>Maligno</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Benigno</strong> (90)</td><td class="resultado">90</td><td class="resultado" data-paso="2">0 falsos positivos</td></tr>
+          <tr><td><strong>Maligno</strong> (53)</td><td class="resultado" data-paso="1">3 falsos negativos</td><td class="resultado">50</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <table class="tabla">
+          <tbody>
+            <tr><td>Exactitud</td><td class="resultado">0,979</td></tr>
+            <tr data-paso="3"><td>Sensibilidad: detecta los malignos</td><td class="resultado">0,943</td></tr>
+            <tr data-paso="4"><td>Precisión: cuando dice «maligno», acierta</td><td class="resultado">1,000</td></tr>
+          </tbody>
+        </table>
+        <p class="nota" data-paso="5">Casi 98 % de exactitud. Pero 3 personas con cáncer habrían salido con un «benigno».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>⚖️ ¿Qué error es peor?</h2>
+    <div class="dos-columnas" style="grid-template-columns: 1fr 1.1fr">
+      <table class="tabla">
+        <thead><tr><th>Umbral</th><th>Falsos negativos</th><th>Falsos positivos</th></tr></thead>
+        <tbody>
+          <tr data-paso="1"><td>10 %</td><td class="resultado">1</td><td class="resultado">8</td></tr>
+          <tr data-paso="1"><td>30 %</td><td class="resultado">1</td><td class="resultado">2</td></tr>
+          <tr><td>50 %</td><td class="resultado">3</td><td class="resultado">0</td></tr>
+          <tr data-paso="2"><td>90 %</td><td class="resultado">12</td><td class="resultado">0</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p><strong>Falso negativo:</strong> una persona con cáncer vuelve a casa sin tratamiento.</p>
+        <p><strong>Falso positivo:</strong> una biopsia innecesaria, gastos y semanas de angustia.</p>
+        <ol>
+          <li data-paso="3">¿Qué umbral elegirías? ¿Por qué?</li>
+          <li data-paso="4">¿Quién debería decidirlo: el médico, el hospital, el Ministerio o quien programó el modelo?</li>
+          <li data-paso="5">Los datos son de Wisconsin en 1995. ¿Lo usarías en Ecuador hoy?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Cómo llegamos hasta aquí</h2>
+    <table class="tabla">
+      <tbody>
+        <tr><td class="resultado">1943</td><td>McCulloch y Pitts: primer modelo matemático de una red neuronal (semana 3).</td></tr>
+        <tr data-paso="1"><td class="resultado">1986</td><td>Resurge el interés por las redes neuronales. <strong>Geoffrey Hinton</strong> muestra que se pueden entrenar redes de varias capas con <em>retropropagación</em>.</td></tr>
+        <tr data-paso="2"><td class="resultado">—</td><td><strong>Yann LeCun</strong> inventa una máquina capaz de leer dígitos escritos a mano.</td></tr>
+        <tr data-paso="3"><td class="resultado">2006</td><td>Hinton acuña el término <mark>«aprendizaje profundo»</mark>. Hoy se le conoce como el «padrino del aprendizaje profundo».</td></tr>
+        <tr data-paso="4"><td class="resultado">2019</td><td>Hinton, LeCun y otro pionero reciben el <strong>Premio Turing</strong> por su trabajo en aprendizaje profundo y redes neuronales.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ TRABAJO CALIFICADO · APRENDIZAJE AUTÓNOMO 2 ============ -->
+
+  <section class="diapositiva bloque" data-bloque="trabajo">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Aprendizaje Autónomo 2 · IA y redes sociales.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Aprendizaje Autónomo 2 · IA y redes sociales</h2>
+    <table class="tabla">
+      <thead><tr><th></th><th>Parte 1 · Inteligencia artificial</th><th>Parte 2 · Redes sociales</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pasos del enunciado</strong></td><td>1 a 4</td><td>5 a 8</td></tr>
+        <tr><td><strong>Texto</strong></td><td>Introducción, resumen, las 8 preguntas y conclusión</td><td>Informe de al menos 500 palabras: introducción, investigación, comparación generacional, tus experiencias y conclusión</td></tr>
+        <tr><td><strong>Producto visual</strong></td><td>Mapa mental</td><td>Folleto</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Vence:</strong> domingo 6 de diciembre · 12 puntos · individual · 6 a 8 páginas, sin contar portada, mapa ni folleto. <a href="../ver.html?f=entregas/aa2.md">Guía completa y rúbrica</a></p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Los pasos no son secciones</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>Como en el Aprendizaje Autónomo 1, los ocho pasos son <strong>el proceso</strong>, no los títulos del documento. Un informe con títulos «Paso 1, Paso 2…» pierde puntos.</span></li>
+      <li data-paso="2"><span><mark>El paso 8, «Informe general», es el informe de redes sociales</mark>, con la comparación entre la IA y las redes. No es un tercer informe corto que repite todo.</span></li>
+      <li data-paso="3"><span><strong>Entrega recomendada:</strong> un solo PDF con las dos partes. También valen dos PDF. Un informe mezclado se admite, pero revisa la lista de comprobación de la guía.</span></li>
+      <li data-paso="4"><span><strong>Mapa mental y folleto, como imágenes dentro del PDF.</strong> Un enlace solo, sin la imagen, cuenta como no entregado.</span></li>
+      <li data-paso="5"><span><strong>Las 8 preguntas se califican.</strong> Las 1 a 3 repiten las del Aprendizaje Autónomo 1: profundízalas con la unidad 2. Las 6 a 8 preguntan por las IA que tú usas. Lo de hoy (métricas, errores, de dónde salen los datos) te sirve.</span></li>
+    </ul>
+  </section>
+
+  <!-- Errores frecuentes del Aprendizaje Autónomo 1: pendiente hasta calificar (ver el guion privado).
+  <section class="diapositiva">
+    <h2>Errores frecuentes del Aprendizaje Autónomo 1</h2>
+  </section>
+  -->
+
+  <!-- ============ NOTEBOOK 2 · NO SUPERVISADO ============ -->
+
+  <section class="diapositiva bloque" data-bloque="notebook2">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>K-Means agrupa 142 países sin que nadie le diga qué grupos existen.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Datos sin etiquetas</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>142 países en 2007</h3>
+        <p>De cada país, su <strong>esperanza de vida</strong> y su <strong>PIB por persona</strong> (Gapminder). No hay ninguna columna que diga a qué grupo pertenece: por eso es aprendizaje <mark>no supervisado</mark>.</p>
+        <p data-paso="1">El PIB va de 278 a 49 357 dólares. Usamos su logaritmo para que los países más ricos no aplasten al resto, y escalamos las dos variables.</p>
+      </div>
+      <div data-paso="2">
+        <h3>¿Cuántos grupos?</h3>
+        <table class="tabla">
+          <thead><tr><th>Grupos (k)</th><th>Silueta</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td class="resultado">0,599</td></tr>
+            <tr><td>3</td><td class="resultado">0,513</td></tr>
+            <tr><td>4</td><td class="resultado">0,479</td></tr>
+            <tr><td>5</td><td class="resultado">0,514</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">La silueta va de −1 a 1: cuanto más alta, mejor separados. Dos grupos separan mejor, pero ¿dicen lo suficiente?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Tres grupos, y Ecuador en el medio</h2>
+    <table class="tabla">
+      <thead><tr><th>Grupo</th><th>Países</th><th>Esperanza de vida media</th><th>PIB por persona mediano</th></tr></thead>
+      <tbody>
+        <tr data-paso="1"><td>1</td><td class="resultado">52</td><td class="resultado">53,0 años</td><td class="resultado">1209 dólares</td></tr>
+        <tr data-paso="2"><td>2</td><td class="resultado">51</td><td class="resultado">72,2 años</td><td class="resultado">7093 dólares</td></tr>
+        <tr data-paso="3"><td>3</td><td class="resultado">39</td><td class="resultado">78,8 años</td><td class="resultado">30 470 dólares</td></tr>
+      </tbody>
+    </table>
+    <p data-paso="4"><strong>Ecuador</strong> (75,0 años; 6873 dólares) queda en el grupo 2, con Colombia, Perú, Bolivia, Brasil, México y casi toda América Latina.</p>
+    <p class="nota" data-paso="5">K-Means no sabe qué significan los grupos: solo los encontró. Ponerles nombre es trabajo humano.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>⚖️ ¿Repartirías ayuda con estos grupos?</h2>
+    <ol>
+      <li data-paso="1">Si un organismo diera ayuda <strong>solo al grupo 1</strong>, ¿sería justo? ¿Qué pasa con un país que quedó en el borde entre dos grupos?</li>
+      <li data-paso="2">Si llamáramos a los grupos «desarrollados» y «subdesarrollados», ¿qué efecto tendrían esas etiquetas? ¿Quién las eligió: el algoritmo o una persona?</li>
+      <li data-paso="3">El promedio de un país esconde su desigualdad interna. ¿Qué le pasa a una parroquia rural de la Amazonía en este análisis?</li>
+      <li data-paso="4">Los datos son de 2007. ¿Usarías estos grupos para decidir algo hoy?</li>
+    </ol>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Las dos son IA estrecha</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Qué es la IA estrecha (ANI)</h3>
+        <p>También llamada débil o especializada: sistemas que se <mark>enfocan en tareas específicas</mark> y operan con restricciones más estrictas que la inteligencia humana más básica, para hacer esa tarea mejor que nosotros. Es la realización más exitosa de la IA hasta hoy.</p>
+        <p data-paso="1">De los cuatro tipos de IA, dos son ANI: las <strong>máquinas reactivas</strong> y las de <strong>memoria limitada</strong>. Ejemplo: Deep Blue (1997).</p>
+      </div>
+      <div data-paso="2">
+        <h3>Aplicaciones</h3>
+        <ul>
+          <li>Chatbots.</li>
+          <li>Spotify aleatorio.</li>
+          <li>Filtros de spam de correo electrónico.</li>
+          <li>Siri, Alexa y Cortana.</li>
+          <li>Vehículos autónomos.</li>
+          <li>Mapas de Google.</li>
+          <li>Autocorrección de Apple.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ventajas y problemas de la IA estrecha</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Ventajas</h3>
+        <ul>
+          <li data-paso="1"><strong>Rentable:</strong> como está diseñada para tareas determinadas, necesita menos cómputo y almacenamiento.</li>
+          <li data-paso="1"><strong>Eficiente:</strong> automatiza tareas y libera tiempo.</li>
+          <li data-paso="1"><strong>Precisa:</strong> en salud, finanzas o fabricación, a veces más que los humanos.</li>
+          <li data-paso="1"><strong>Personalizable:</strong> recomendaciones según tus gustos.</li>
+          <li data-paso="1"><strong>Escalable:</strong> maneja muchos datos y usuarios.</li>
+        </ul>
+      </div>
+      <div data-paso="2">
+        <h3>Problemas</h3>
+        <ul>
+          <li><strong>Fallas que causan daños:</strong> un vehículo autónomo que calcula mal y choca. O un falso negativo, como el de hoy.</li>
+          <li><strong>Uso malintencionado.</strong></li>
+          <li><strong>Pérdida de empleos</strong>, aunque otros creen que surgirán trabajos nuevos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="cierre">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>De la IA que existe a la que todavía es teórica.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>IA estrecha frente a IA general</h2>
+    <table class="tabla compacta">
+      <thead><tr><th></th><th>IA estrecha (ANI) · la que existe</th><th>IA general (AGI) · todavía teórica</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Capacidades</strong></td><td>Muy especializada: diseñada para tareas específicas</td><td>Cualquier tarea intelectual que haga un humano</td></tr>
+        <tr><td><strong>Autonomía</strong></td><td>Depende de instrucciones explícitas</td><td>Autónoma y consciente de sí misma</td></tr>
+        <tr><td><strong>Aprendizaje</strong></td><td>Limitado: necesita muchos datos para mejorar</td><td>Se adapta a situaciones nuevas sin programación explícita</td></tr>
+        <tr><td><strong>Conciencia</strong></td><td>Sin conciencia, emociones ni autoconciencia</td><td>Diseñada para replicar la conciencia humana</td></tr>
+        <tr><td><strong>Ejemplos</strong></td><td>Asistentes de voz, reconocimiento de imagen y voz, chatbots como ChatGPT (de OpenAI), recomendaciones</td><td>No existen en la actualidad; solo en la ciencia ficción (Wall-E, Her)</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Gülen (2023). La vimos al final de la semana 3; hoy la repasamos porque entra el domingo.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>La IA general: promesas y temores</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>La promesa</h3>
+        <p>Una máquina autoconsciente, con una inteligencia igual a la humana, que aprende de la información y la experiencia. Si se lograra, <mark>promete un cambio radical para la humanidad</mark>: podría usar todo el conocimiento de Internet para atacar los problemas más urgentes del mundo.</p>
+      </div>
+      <div data-paso="1">
+        <h3>Los temores</h3>
+        <ul>
+          <li>Que la IA <strong>tome el control del mundo</strong>.</li>
+          <li>La pérdida de <strong>privacidad y datos</strong>.</li>
+          <li>La eliminación de <strong>puestos de trabajo</strong>.</li>
+        </ul>
+        <p class="nota" data-paso="2">Algunos temores son emocionales. Otros son legítimos: la falta de transparencia del aprendizaje profundo, el mal uso, los sesgos, la seguridad y la falta de leyes (Glover, 2022).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿Quieres más? Genera tu propio notebook</h2>
+    <p>Otras cuatro ideas, cada una con un <em>prompt</em> para que una IA te genere el notebook:</p>
+    <ul class="cierre-lista">
+      <li><span class="que">Dígitos escritos a mano</span><span>Supervisado, con una red neuronal. ¿Aceptarías que una máquina lea las actas de votación?</span></li>
+      <li><span class="que">Aprobar un crédito</span><span>Supervisado: ¿el modelo se equivoca más con las mujeres? ¿Basta con quitar la columna del sexo?</span></li>
+      <li><span class="que">Segmentar clientes</span><span>No supervisado: ¿está bien que una empresa te agrupe por lo que compras?</span></li>
+      <li><span class="que">Dígitos sin etiquetas</span><span>No supervisado: reducir dimensiones, agrupar y comparar con la respuesta real.</span></li>
+    </ul>
+    <p><a href="../ver.html?f=semana-04/mas-notebooks.md">Ver los prompts y cómo usarlos</a>. No se califica: es para practicar.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Antes de irnos</h2>
+    <ul class="cierre-lista">
+      <li><span class="que">Este domingo, 22 nov</span><span>Aprendizaje Práctico de la semana 4.</span></li>
+      <li><span class="que">Entrega en curso</span><span>Aprendizaje Autónomo 2, el domingo 6 de diciembre. Revisa la <a href="../ver.html?f=entregas/aa2.md">guía</a>.</span></li>
+      <li><span class="que">Si ves la grabación</span><span>Ejecuta los dos notebooks y haz su última sección: cambia las capas de la red y elige un umbral; prueba otro número de grupos. Escribe un párrafo por notebook.</span></li>
+      <li><span class="que">Próxima semana</span><span>Era digital (miércoles 25 de noviembre). Antes, usa el <a href="../ver.html?f=semana-05/tutor.md">tutor de la semana 5</a>.</span></li>
+    </ul>
+  </section>
+
+</main>
+<script src="../assets/secuencia.js"></script>
+<script src="../assets/presentacion.js"></script>
+</body>
+</html>
