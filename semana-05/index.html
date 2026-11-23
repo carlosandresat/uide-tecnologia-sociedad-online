@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnología y Sociedad · Semana 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/presentacion.css">
+  <script src="../assets/tema.js"></script>
+  <style>
+    .tabla.compacta { font-size: calc(var(--u) * 2.75); }
+    .tabla.compacta td, .tabla.compacta th { padding-top: calc(var(--u) * 0.55); padding-bottom: calc(var(--u) * 0.55); }
+    .prompt.largo { font-size: calc(var(--u) * 2.55); line-height: 1.4; margin: 0; }
+    .prompt mark { font-weight: 700; }
+    .prompt-pie { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 2); }
+    .prompt-pie .nota { margin: 0; }
+    .pilares { list-style: none; padding: 0; margin: calc(var(--u) * 1.5) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 1.2); }
+    .pilares li { background: var(--caja-diagrama); color: var(--texto-caja-diagrama); border-radius: calc(var(--u) * 1); padding: calc(var(--u) * 1.2) calc(var(--u) * 1.4); font-weight: 800; font-size: calc(var(--u) * 2.6); text-align: center; }
+    .pool { columns: 2; column-gap: calc(var(--u) * 5); font-size: calc(var(--u) * 2.9); margin: calc(var(--u) * 1) 0; }
+    .pool li { break-inside: avoid; margin-bottom: calc(var(--u) * 1.1); }
+    .pregunta-ronda { font-size: calc(var(--u) * 3.6); font-weight: 800; margin: 0 0 calc(var(--u) * 1.5); }
+    .presentacion .plan { gap: calc(var(--u) * 1.1); }
+    .presentacion .plan li { font-size: calc(var(--u) * 2.75); }
+    .presentacion .plan .min { font-size: calc(var(--u) * 2.5); }
+    .tabla.mini { font-size: calc(var(--u) * 2.45); }
+    .tabla.mini td { padding-top: calc(var(--u) * 0.45); padding-bottom: calc(var(--u) * 0.45); }
+    .tres-columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 4); }
+    .lectura .pilares { grid-template-columns: repeat(2, 1fr); }
+    .lectura .pilares li, .lectura .pool { font-size: 1rem; }
+    .lectura .pool { columns: 1; }
+    .lectura .tres-columnas { grid-template-columns: 1fr; gap: 1rem; }
+    .lectura .pregunta-ronda { font-size: 1.2rem; }
+    .lectura .prompt-pie { flex-wrap: wrap; }
+  </style>
+</head>
+<body data-curso="tecnologia-sociedad" data-formato="investigar" data-trabajo data-ronda1="Smart cities" data-ronda2="Salud">
+<div class="barra-lectura">
+  <a href="../index.html">Volver al curso</a>
+  <button type="button" class="boton" data-alternar-tema>Modo oscuro</button>
+</div>
+<main class="escenario">
+
+  <section class="diapositiva portada">
+    <div class="portada-panel">
+      <span>Semana</span>
+      <span class="semana-numero">5</span>
+      <span>de 7</span>
+    </div>
+    <div class="portada-texto">
+      <p class="curso">Tecnología y Sociedad</p>
+      <h1>Era digital</h1>
+      <p class="objetivo">Transformación digital, ciudades inteligentes, millennials y tecnología en la salud. Investigar con IA datos y casos reales, y usarlos para debatir quién gana y quién pierde.</p>
+      <p class="fecha">Miércoles 25 de noviembre · 19:00</p>
+      <div class="recorrido-completo"></div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Plan de hoy</h2>
+    <ol class="plan">
+      <li data-bloque="puente">¿A qué generación perteneces? Pista del Aprendizaje Práctico.</li>
+      <li data-bloque="panorama">Era digital, smart cities, millennials y salud.</li>
+      <li data-bloque="caso">Un prompt que investiga por ti, y cómo comprobarlo.</li>
+      <li data-bloque="investigar1">Cada uno investiga un caso de ciudad inteligente.</li>
+      <li data-bloque="debate1">¿Quién debería controlar los datos de la ciudad?</li>
+      <li data-bloque="trabajo">La Evaluación en Contacto con el Docente.</li>
+      <li data-bloque="investigar2">Cada uno investiga una tecnología de salud.</li>
+      <li data-bloque="debate2">¿Acerca la atención a todos o amplía la brecha?</li>
+      <li data-bloque="cierre">Repaso para el domingo y lo que viene.</li>
+    </ol>
+  </section>
+
+  <!-- ============ PUENTE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="puente">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Escribe en el chat el año en que naciste.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Para el Aprendizaje Práctico de este domingo</h2>
+    <p class="pista">Esta semana el cuestionario recorre los tres subtemas por igual: la transformación digital y las ciudades inteligentes (qué son, sus retos, sus componentes), los millennials (quiénes son, qué esperan de las marcas, cómo trabajan) y la tecnología en la salud (beneficios, obstáculos y las tecnologías de la figura). Todo está en el Panorama de hoy y en el repaso del final.</p>
+    <p class="nota">Una pista, no la pregunta. El cuestionario vence el domingo 29 de noviembre.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿A qué generación perteneces?</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Mira los años del chat.</p>
+        <ul class="ideas compactas">
+          <li data-paso="1"><span>Los <mark>millennials</mark>, también llamados <mark>generación Y</mark>, son los nacidos <mark>entre 1981 y 1996</mark>. Crecieron con internet y entienden con facilidad la comunicación digital.</span></li>
+          <li data-paso="2"><span>Los <strong>centennials</strong> (generación Z) vinieron después: nacieron en la época del <strong>internet móvil</strong>, con educación, empleo y grupos sociales a un clic.</span></li>
+        </ul>
+      </div>
+      <div data-paso="3">
+        <h3>¿Por qué nombrar generaciones?</h3>
+        <p>Cada generación queda marcada por los hechos históricos que vivió. Los nombres sirven para estudiar sus conductas: su familia, su consumo, cómo vota y qué causas defiende.</p>
+        <p class="nota">Una generación es un patrón social, no una etiqueta personal: no todos los nacidos en 1990 usan la tecnología igual.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Cómo trabajamos hoy: sin salas</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span><strong>Dos rondas</strong>, cada una sobre un tema distinto de la semana: <mark>ciudades inteligentes</mark> y <mark>salud</mark>.</span></li>
+      <li data-paso="2"><span><strong>Investigar (10 min):</strong> eliges un tema de la lista, copias el prompt, completas tu tema y la IA te propone datos y casos. Compruebas la fuente y pegas tu <strong>ficha</strong> en el chat.</span></li>
+      <li data-paso="3"><span><strong>Debatir (15 min):</strong> quien quiera toma la palabra y defiende una postura con lo que encontró. Sin consultar la IA en vivo.</span></li>
+    </ul>
+    <p class="nota" data-paso="4">Los prompts están en esta presentación, en el sitio del curso, y los pego en el chat. Si ves la grabación, haz una ronda por tu cuenta: está al final, en el ejercicio individual.</p>
+  </section>
+
+  <!-- ============ PANORAMA ============ -->
+
+  <section class="diapositiva bloque" data-bloque="panorama">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>El tema completo, de lo general a lo particular.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>La era digital</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>También llamada <strong>era de la información</strong>: internet y las redes sociales transformaron cómo interactuamos, aprendemos y trabajamos.</p>
+        <p data-paso="1">Empezó a <strong>mediados de los años 70</strong>, con los primeros microprocesadores comerciales.</p>
+        <p data-paso="2">Hoy se puede rastrear casi cualquier movimiento y construir <mark>perfiles que combinan información psicológica y social</mark>. El gran reto: la <strong>privacidad</strong>.</p>
+      </div>
+      <div data-paso="3">
+        <h3>Esta semana, tres caras</h3>
+        <ol>
+          <li><strong>Organizaciones y ciudades:</strong> transformación digital y smart cities.</li>
+          <li><strong>Personas:</strong> los millennials y su identidad digital.</li>
+          <li><strong>Salud:</strong> la tecnología al servicio de la atención médica.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>«La tecnología se apodera de nuestras vidas»</h2>
+    <p class="nota">Así lo dice la sabiduría convencional. ¿Qué dice la evidencia? (Ruane y Cerulo, 2020)</p>
+    <div class="dos-columnas">
+      <div>
+        <h3>Las preocupaciones</h3>
+        <ul>
+          <li data-paso="1"><strong>Brecha digital:</strong> parte de la población no accede a las nuevas tecnologías.</li>
+          <li data-paso="2"><strong>Menos vida cívica:</strong> lo en línea reemplazaría la participación comunitaria.</li>
+          <li data-paso="2">Activistas en línea más extremos, <strong>sobrecarga de información</strong> y grupos que solo reafirman lo que ya creemos.</li>
+        </ul>
+      </div>
+      <div data-paso="3">
+        <h3>Lo que la matiza</h3>
+        <ul>
+          <li>La brecha <strong>tiende a reducirse</strong> a medida que la tecnología se difunde.</li>
+          <li>Crece la <mark>filantropía electrónica</mark>: Network for Good conectó a más de 40 000 organizaciones y recaudó más de 2900 millones de dólares.</li>
+          <li>La mayoría dona en línea <strong>desde el trabajo</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Transformación digital</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>La adopción de tecnología en las organizaciones está diseñando un <mark>nuevo escenario competitivo</mark>, donde <strong>los datos son el activo más importante</strong>. El reto no es tenerlos, sino transformarlos en ventaja (PowerData, 2021).</p>
+        <p data-paso="1">Usa <mark>inteligencia artificial, análisis de datos, internet de las cosas, automatización y la nube</mark> para mejorar la eficiencia, la productividad y la calidad de los productos y servicios.</p>
+      </div>
+      <div data-paso="2">
+        <h3>Sus retos</h3>
+        <ol>
+          <li>Proyectos con <strong>visión global</strong> y enfoque escalable.</li>
+          <li><strong>Velocidad</strong> para adoptar e innovar.</li>
+          <li><strong>Competencias digitales</strong> en todos los niveles de la organización.</li>
+          <li><strong>Objetivos</strong> a corto y a largo plazo.</li>
+          <li><strong>Evolucionar</strong> desde la situación actual.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ciudades inteligentes (smart cities)</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Usan el <strong>internet de las cosas (IoT)</strong> para <mark>satisfacer las demandas de una población urbana en constante crecimiento</mark>.</p>
+        <p data-paso="1"><strong>La idea:</strong> optimizar la infraestructura y que el <mark>gobierno</mark> ofrezca a los ciudadanos una mejor gestión de los servicios.</p>
+        <p data-paso="2"><strong>Cómo:</strong> sensores, redes y aplicaciones recogen datos de energía, tráfico o contaminación, que se analizan para corregir y predecir.</p>
+        <p data-paso="3"><strong>El objetivo:</strong> información <mark>en tiempo real a usuarios y a proveedores</mark> mediante aplicaciones conectadas (Kosowatz, 2020).</p>
+      </div>
+      <div data-paso="4">
+        <h3>Ocho pilares</h3>
+        <ul class="pilares">
+          <li>Movilidad</li><li>Sanidad</li><li>Seguridad</li><li>Agua</li>
+          <li>Energía</li><li>Compromiso y comunidad</li><li>Desarrollo económico y vivienda</li><li>Residuos</li>
+        </ul>
+        <p class="nota">La pregunta del texto, que debatimos en la ronda 1: ¿quién controla los datos que generamos?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Millennials: identidad, consumo y trabajo</h2>
+    <div class="dos-columnas">
+      <div>
+        <ul class="ideas compactas">
+          <li data-paso="1"><span>Esperan que las marcas sean <mark>inclusivas y reflejen la diversidad</mark> del mundo real, y valoran las que defienden causas como la equidad (Insider Intelligence, 2022).</span></li>
+          <li data-paso="2"><span>El <mark>94,4 % posee un teléfono inteligente</mark>, integrado a su vida cotidiana: lo usan a diario. Al 35 % le cuesta dejarlo durante una semana.</span></li>
+          <li data-paso="3"><span>Fieles a lo que conocen: siguen en Facebook y prefieren Instagram a Snapchat y TikTok. Compran cada vez más en línea.</span></li>
+        </ul>
+      </div>
+      <div data-paso="4">
+        <h3>En el trabajo</h3>
+        <table class="tabla compacta">
+          <tbody>
+            <tr><td><strong>Flexibilidad</strong></td><td>Conciliar la vida laboral y familiar</td></tr>
+            <tr><td><strong>Mentoría inversa</strong></td><td>Enseñan tecnología a los baby boomers y a la generación X</td></tr>
+            <tr><td><strong>Inteligencia emocional</strong></td><td>Cultura y entorno de la organización</td></tr>
+            <tr><td><strong>Experiencia</strong></td><td>Puestos de liderazgo</td></tr>
+            <tr><td><strong>Adaptabilidad</strong></td><td>Impulsan los avances tecnológicos</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Prefieren aprender con aplicaciones y cursos virtuales (Thompson, 2023).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Tecnología y salud</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Las <strong>computadoras y tabletas</strong> almacenan los <mark>registros médicos electrónicos</mark>, los resultados de exámenes y las imágenes: mejoran el acceso a la información médica.</p>
+        <h3 data-paso="1">Beneficios (IBM, 2021)</h3>
+        <ul data-paso="1">
+          <li><strong>Mejor atención</strong> y experiencia del paciente.</li>
+          <li><strong>Intercambio de información</strong> en tiempo real, estandarizada y segura.</li>
+          <li><strong>Flexibilidad</strong> para pacientes y médicos: de la telemedicina a los equipos de diagnóstico.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-paso="2">Lo que frena el progreso</h3>
+        <p data-paso="2">El aumento de los <mark>costes sanitarios</mark>, las <mark>desigualdades</mark> y el <mark>cambio climático</mark>.</p>
+        <h3 data-paso="3">Las nuevas oportunidades</h3>
+        <p data-paso="3">IA, aprendizaje automático, <strong>atención virtual</strong>, internet de las cosas médico y <strong>5G</strong>, para combatir enfermedades y <strong>mejorar la sostenibilidad</strong> (Matuszak, 2022).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ocho tecnologías en la salud</h2>
+    <table class="tabla mini">
+      <tbody>
+        <tr data-paso="1"><td><strong>Inteligencia artificial</strong></td><td>Analizar tomografías, mejorar el diagnóstico del cáncer, organizar la radioterapia.</td></tr>
+        <tr data-paso="1"><td><strong>Datos y análisis predictivo</strong></td><td>Extraer información de las afecciones y dar diagnósticos más precisos.</td></tr>
+        <tr data-paso="2"><td><strong>Salud mental</strong></td><td>Terapias digitales (DTx) e IA que identifica síntomas. Según la OMS, la <mark>salud mental</mark> es un estado de bienestar en el que cada persona desarrolla su potencial, afronta las tensiones de la vida y trabaja de forma productiva: incluye lo emocional, lo psicológico y lo social.</td></tr>
+        <tr data-paso="3"><td><strong>Monitorización remota</strong></td><td>Píldoras inteligentes con sensores ingeribles, teleconsultas, citas y mensajería segura.</td></tr>
+        <tr data-paso="3"><td><strong>Wearables</strong></td><td>Dispositivos que se llevan en el cuerpo (relojes inteligentes, biopatch, audífonos inteligentes) para <mark>medir la salud física del paciente</mark>.</td></tr>
+        <tr data-paso="4"><td><strong>Órganos y bioimpresión</strong></td><td>Prótesis e implantes impresos en 3D, cirugía robótica, bioimpresión de orejas, córneas, huesos y piel.</td></tr>
+        <tr data-paso="4"><td><strong>Inmunoterapia</strong></td><td>Usa el sistema inmunitario para <mark>identificar y eliminar células cancerosas concretas</mark> y detener el crecimiento de los tumores.</td></tr>
+        <tr data-paso="4"><td><strong>Realidad aumentada y virtual</strong></td><td>Superponer tomografías y escáneres 3D; detectar cáncer reconociendo imágenes.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ CASO EN VIVO ============ -->
+
+  <section class="diapositiva bloque" data-bloque="caso">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>La IA investiga en segundos. Decidir qué vale es tu trabajo.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Un prompt para investigar (ejemplo: millennials y marcas)</h2>
+    <pre class="prompt largo" id="prompt-caso">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: <mark>Las marcas que se presentan como inclusivas, ¿lo son por convicción o por marketing?</mark>
+Mi tema: <mark>campañas de marcas sobre la diversidad dirigidas a millennials y centennials</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">En dorado, lo que cambia: la pregunta del debate y tu tema.</p>
+      <button type="button" class="boton" data-copiar-de="prompt-caso">Copiar prompt</button>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Antes de pegar tu ficha: comprueba la fuente</h2>
+    <div class="dos-columnas">
+      <div>
+        <ol>
+          <li data-paso="1"><strong>¿Existe?</strong> Abre el enlace. Si no abre o lleva a otra cosa, descarta esa evidencia.</li>
+          <li data-paso="2"><strong>¿Quién la publica?</strong> Un organismo, una universidad, un medio reconocido… o un blog sin autor.</li>
+          <li data-paso="3"><strong>¿De qué año es?</strong> Un dato de 2015 sobre redes sociales puede estar viejo.</li>
+          <li data-paso="4"><strong>¿Dice lo que la IA afirma?</strong> Busca la cifra o el caso en la página. La IA a veces exagera o mezcla fuentes.</li>
+        </ol>
+      </div>
+      <div data-paso="5">
+        <h3>Así se ve una ficha</h3>
+        <p class="prompt" style="font-size:calc(var(--u)*2.6)">FICHA · Marcas inclusivas · [el dato o caso, en una frase] · Fuente: [quién], [año]</p>
+        <p class="nota">Breve, para que todos la lean en el chat. No dice tu postura: la defiendes tú en el debate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RONDA 1 · INVESTIGAR ============ -->
+
+  <section class="diapositiva bloque" data-bloque="investigar1">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Elige un tema de la lista. El prompt está en la siguiente diapositiva y en el chat.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 1 · Ciudades inteligentes</h2>
+    <p class="pregunta-ronda">¿Quién debería controlar los datos que genera una ciudad inteligente: el gobierno, las empresas o los ciudadanos?</p>
+    <p>Elige <strong>uno</strong> de estos temas:</p>
+    <ol class="pool">
+      <li>Barcelona y el proyecto DECODE: datos de la ciudad en manos de sus ciudadanos.</li>
+      <li>Toronto: el barrio inteligente de Sidewalk Labs (Google), que se canceló.</li>
+      <li>Songdo (Corea del Sur): una ciudad inteligente construida desde cero.</li>
+      <li>Singapur y su programa Smart Nation.</li>
+      <li>Ecuador: las cámaras de videovigilancia del ECU 911.</li>
+      <li>Medellín: cámaras, semáforos inteligentes y fotomultas.</li>
+    </ol>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 1 · Tu prompt</h2>
+    <pre class="prompt largo" id="prompt-r1">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: ¿Quién debería controlar los datos que genera una ciudad inteligente: el gobierno, las empresas o los ciudadanos?
+Mi tema: <mark>[ESCRIBE AQUÍ EL TEMA QUE ELEGISTE DE LA LISTA]</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">Comprueba la fuente y pega tu ficha en el chat antes de que termine el tiempo.</p>
+      <button type="button" class="boton" data-copiar-de="prompt-r1">Copiar prompt</button>
+      <button class="temporizador" type="button" data-minutos="10" aria-label="Temporizador de la ronda 1"></button>
+    </div>
+  </section>
+
+  <!-- ============ DEBATE 1 ============ -->
+
+  <section class="diapositiva bloque" data-bloque="debate1">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Las fichas ya están en el chat. ¿Quién abre? Activa el micrófono o escribe «yo».</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Debate · ¿Quién debería controlar los datos de la ciudad?</h2>
+    <div class="tres-columnas">
+      <div>
+        <h3>El gobierno</h3>
+        <p>Responde ante los ciudadanos y gestiona los servicios públicos. Pero también puede vigilar.</p>
+      </div>
+      <div>
+        <h3>Las empresas</h3>
+        <p>Tienen la tecnología y la inversión. Pero buscan rentabilidad y pueden vendernos con lo que saben de nosotros.</p>
+      </div>
+      <div>
+        <h3>Los ciudadanos</h3>
+        <p>Los datos salen de su vida diaria. Pero ¿cada persona puede administrar y entender sus datos?</p>
+      </div>
+    </div>
+    <ul class="ideas compactas" data-paso="1">
+      <li><span>Argumenta con <strong>tu ficha</strong> o con la de un compañero: di de dónde sale el dato. Sin consultar la IA en vivo.</span></li>
+      <li><span>Responde a la <strong>mejor evidencia del otro lado</strong>, no a la más débil.</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que dice el texto</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>La idea de una smart city es que el <mark>gobierno</mark> optimice la infraestructura y ofrezca a los ciudadanos una mejor gestión de los servicios, y que la información llegue <mark>en tiempo real a usuarios y proveedores</mark>.</span></li>
+      <li data-paso="2"><span>Pero el propio texto pregunta: ¿quién puede controlar los datos que generamos? Puede ser una ciudad, un Estado o una empresa, y si saben cómo nos comportamos, pueden intentar vendernos sus productos.</span></li>
+      <li data-paso="3"><span>Su conclusión: <strong>si los datos no son nuestros, pueden coartar nuestra libertad</strong>. Por eso, a medida que crece la infraestructura inteligente, hay que atender la privacidad y la seguridad de los datos.</span></li>
+    </ul>
+    <p class="nota" data-paso="4">Para profundizar: DW Español (2022), «La ciudad que lo sabe todo sobre ti». <a href="https://youtu.be/m5yVHer5SPk">Ver en YouTube</a></p>
+  </section>
+
+  <!-- ============ TRABAJO CALIFICADO ============ -->
+
+  <section class="diapositiva bloque" data-bloque="trabajo">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Evaluación en Contacto con el Docente · Visualizando el futuro.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Evaluación en Contacto con el Docente</h2>
+    <table class="tabla">
+      <thead><tr><th>Etapa</th><th>Qué es en realidad</th><th>Qué haces</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · Resumen analítico</strong></td><td>Tu Aprendizaje Autónomo 1</td><td>Lo vuelves a subir, corregido si hace falta</td></tr>
+        <tr><td><strong>2 · Mapa conceptual</strong></td><td>Tu Aprendizaje Autónomo 2 completo</td><td>Igual: corregido o tal cual</td></tr>
+        <tr data-paso="1"><td><strong>3 · Video «Visualizando el futuro»</strong></td><td class="resultado">Lo único nuevo</td><td>3 a 5 minutos, con tu rostro visible</td></tr>
+      </tbody>
+    </table>
+    <p data-paso="2"><strong>Vence:</strong> domingo 13 de diciembre · 34 puntos: <mark>17 por los documentos y 17 por el video</mark> · individual. <a href="../ver.html?f=entregas/ecd.md">Guía completa y rúbrica</a></p>
+    <p class="nota" data-paso="3">Corregir los dos trabajos anteriores es la forma más directa de subir tu nota.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>El video: tres preguntas</h2>
+    <div class="dos-columnas">
+      <div>
+        <ol>
+          <li data-paso="1"><strong>¿Qué tecnologías tendrán más impacto en la sociedad?</strong> Elige <mark>al menos dos</mark> y justifica por qué esas y no otras.</li>
+          <li data-paso="2"><strong>¿Cómo funcionan, qué aplicaciones tienen y qué impacto pueden tener?</strong> Con ejemplos o casos reales en al menos dos ámbitos (salud, transporte, trabajo…).</li>
+          <li data-paso="3"><strong>Tu visualización del futuro:</strong> un escenario concreto, por ejemplo «un día en 2040». Toma una postura: ¿es deseable? ¿Qué habría que cuidar?</li>
+        </ol>
+      </div>
+      <div data-paso="4">
+        <h3>Lo que más pesa</h3>
+        <ul>
+          <li>Al menos <strong>tres datos concretos con su fuente</strong>: cifras, nombres, fechas o casos. Lo que hoy practicas con la ficha.</li>
+          <li><strong>Más de un punto de vista:</strong> quién gana y quién pierde.</li>
+          <li><strong>Escribe un guion</strong> (400 a 600 palabras) y ensaya. No se entrega.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Grabar, entregar y corregir</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span><mark>Tu rostro tiene que verse</mark>: se califica el lenguaje no verbal. Puedes aparecer en un recuadro sobre tus diapositivas (grabación de PowerPoint, Teams, Clipchamp, Loom u OBS). Mira a la cámara; no leas de corrido.</span></li>
+      <li data-paso="2"><span><strong>IA:</strong> sí para investigar y mejorar el guion. No se aceptan avatares ni voces generadas por IA.</span></li>
+      <li data-paso="3"><span><strong>Entrega:</strong> el archivo, o un PDF de una página con el enlace. Recomendado: <strong>OneDrive con tu correo de la UIDE</strong>. Prueba el enlace en una ventana de incógnito: si no abre, cuenta como no entregado.</span></li>
+      <li data-paso="4"><span><strong>Corrige tus documentos:</strong> el criterio «Debate: nuevas tendencias» califica la <mark>ortografía y la redacción</mark> de tus dos trabajos. No es una sección nueva: no escribas un apartado de debate.</span></li>
+    </ul>
+  </section>
+
+  <!-- Errores frecuentes del Aprendizaje Autónomo 1: activar cuando estén calificados (ver el guion privado).
+  <section class="diapositiva">
+    <h2>Errores frecuentes del Aprendizaje Autónomo 1</h2>
+  </section>
+  -->
+
+  <!-- ============ RONDA 2 · INVESTIGAR ============ -->
+
+  <section class="diapositiva bloque" data-bloque="investigar2">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Segunda ronda: la tecnología en la salud.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 2 · Tecnología y salud</h2>
+    <p class="pregunta-ronda">La tecnología en la salud, ¿acerca la atención a todos o amplía la brecha?</p>
+    <p>Elige <strong>uno</strong> de estos temas:</p>
+    <ol class="pool">
+      <li>Telemedicina en zonas rurales.</li>
+      <li>Relojes inteligentes que detectan arritmias.</li>
+      <li>IA que lee mamografías o radiografías.</li>
+      <li>Robots quirúrgicos: resultados y costo.</li>
+      <li>Terapias digitales para la salud mental.</li>
+      <li>Inmunoterapia contra el cáncer: resultados y precio.</li>
+      <li>Alimentos modificados genéticamente: el arroz dorado.</li>
+    </ol>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 2 · Tu prompt</h2>
+    <pre class="prompt largo" id="prompt-r2">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: La tecnología en la salud, ¿acerca la atención a todos o amplía la brecha?
+Mi tema: <mark>[ESCRIBE AQUÍ EL TEMA QUE ELEGISTE DE LA LISTA]</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">Comprueba la fuente y pega tu ficha en el chat antes de que termine el tiempo.</p>
+      <button type="button" class="boton" data-copiar-de="prompt-r2">Copiar prompt</button>
+      <button class="temporizador" type="button" data-minutos="10" aria-label="Temporizador de la ronda 2"></button>
+    </div>
+  </section>
+
+  <!-- ============ DEBATE 2 ============ -->
+
+  <section class="diapositiva bloque" data-bloque="debate2">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>¿Quién abre? Activa el micrófono o escribe «yo».</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Debate · ¿Acerca la atención o amplía la brecha?</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Postura A · Acerca la atención</h3>
+        <p>La telemedicina llega a donde no hay especialistas, los wearables vigilan sin ir al hospital y la IA diagnostica antes y con más precisión.</p>
+      </div>
+      <div>
+        <h3>Postura B · Amplía la brecha</h3>
+        <p>Las tecnologías nuevas son caras, necesitan conexión y equipos, y llegan primero a quien ya tenía mejor atención.</p>
+      </div>
+    </div>
+    <ul class="ideas compactas" data-paso="1">
+      <li><span>Argumenta con una ficha del chat y di de dónde sale el dato. Sin consultar la IA en vivo.</span></li>
+      <li><span>Puedes defender un punto intermedio: ¿qué tendría que pasar para que esa tecnología acerque en lugar de separar?</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que dice el texto</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>La tecnología permite llegar a <strong>más pacientes</strong>, con diagnósticos más precisos y una atención más eficiente. Con mejor información, los pacientes pueden <strong>tomar más control de su propia salud</strong>.</span></li>
+      <li data-paso="2"><span>Pero no basta: el progreso hacia una sociedad más saludable lo frenan los <mark>costes sanitarios, las desigualdades y el cambio climático</mark>.</span></li>
+      <li data-paso="3"><span>La IA ayuda a encontrar <strong>tendencias y patrones</strong> que no se ven a simple vista: mejores herramientas de diagnóstico y predicción de la evolución de los pacientes.</span></li>
+    </ul>
+    <p class="nota" data-paso="4">La tecnología no decide sola a quién llega: lo deciden los costos, la conexión y las políticas de salud.</p>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="cierre">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Lo que debes poder explicar el domingo.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Repaso: lo que debes poder explicar</h2>
+    <div class="dos-columnas">
+      <ul>
+        <li>Qué escenario crea la <strong>transformación digital</strong>, qué tecnologías usa y cuáles son sus <strong>retos</strong>.</li>
+        <li>Qué es una <strong>smart city</strong>, la idea de usar IoT, su objetivo y sus componentes.</li>
+        <li>Quiénes son los <strong>millennials</strong>: otro nombre, años, qué esperan de las marcas, el 94,4 % y su perfil laboral.</li>
+      </ul>
+      <ul>
+        <li>Los <strong>beneficios</strong> de la tecnología en la salud y los <strong>factores que frenan</strong> el progreso.</li>
+        <li>Para qué sirven las computadoras y tabletas en la medicina, y qué tecnologías nuevas se aplican.</li>
+        <li>Qué son la <strong>salud mental</strong>, los <strong>wearables</strong> y la <strong>inmunoterapia</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Antes de irnos</h2>
+    <ul class="cierre-lista">
+      <li><span class="que">Este domingo, 29 nov</span><span>Aprendizaje Práctico de la semana 5.</span></li>
+      <li><span class="que">Entrega en curso</span><span>Aprendizaje Autónomo 2, el domingo 6 de diciembre (<a href="../ver.html?f=entregas/aa2.md">guía</a>). Para el folleto, adelanta el video de la BBC sobre <a href="https://www.youtube.com/watch?v=7831NGClsrM">Cambridge Analytica</a> (4 min): lo analizamos la próxima semana.</span></li>
+      <li><span class="que">Si ves la grabación</span><span>Haz una ronda por tu cuenta: elige un tema de cualquiera de las dos listas, usa el prompt, comprueba la fuente y escribe un párrafo con tu postura, tu ficha y la mejor evidencia del otro lado.</span></li>
+      <li><span class="que">Próxima semana</span><span>Redes sociales (miércoles 2 de diciembre). Antes, usa el <a href="../ver.html?f=semana-06/tutor.md">tutor de la semana 6</a>.</span></li>
+    </ul>
+  </section>
+
+</main>
+<script src="../assets/secuencia.js"></script>
+<script src="../assets/presentacion.js"></script>
+</body>
+</html>
