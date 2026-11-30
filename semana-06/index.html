@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnología y Sociedad · Semana 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/presentacion.css">
+  <script src="../assets/tema.js"></script>
+  <style>
+    .video { width: 100%; max-width: calc(var(--u) * 96); aspect-ratio: 16 / 9; max-height: calc(var(--u) * 50); border: 0; display: block; background: #000; }
+    .tabla.compacta { font-size: calc(var(--u) * 2.75); }
+    .tabla.compacta td, .tabla.compacta th { padding-top: calc(var(--u) * 0.55); padding-bottom: calc(var(--u) * 0.55); }
+    .prompt.largo { font-size: calc(var(--u) * 2.55); line-height: 1.4; margin: 0; }
+    .prompt mark { font-weight: 700; }
+    .prompt-pie { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 2); }
+    .prompt-pie .nota { margin: 0; }
+    .pool { columns: 2; column-gap: calc(var(--u) * 5); font-size: calc(var(--u) * 2.9); margin: calc(var(--u) * 1) 0; }
+    .pool li { break-inside: avoid; margin-bottom: calc(var(--u) * 1.1); }
+    .pregunta-ronda { font-size: calc(var(--u) * 3.6); font-weight: 800; margin: 0 0 calc(var(--u) * 1.5); }
+    .flujo { list-style: none; padding: 0; margin: calc(var(--u) * 2) 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 1.6); }
+    .flujo li { background: var(--caja-diagrama); color: var(--texto-caja-diagrama); border-radius: calc(var(--u) * 1); padding: calc(var(--u) * 1.6); font-size: calc(var(--u) * 2.6); }
+    .flujo li strong { display: block; font-size: calc(var(--u) * 3); margin-bottom: calc(var(--u) * 0.6); }
+    .presentacion .compacta-lista { font-size: calc(var(--u) * 2.8); }
+    .presentacion .compacta-lista li { margin-bottom: calc(var(--u) * 0.5); }
+    .presentacion .plan { gap: calc(var(--u) * 1.1); }
+    .presentacion .plan li { font-size: calc(var(--u) * 2.75); }
+    .presentacion .plan .min { font-size: calc(var(--u) * 2.5); }
+    .lectura .pool { columns: 1; font-size: 1rem; }
+    .lectura .pregunta-ronda { font-size: 1.2rem; }
+    .lectura .prompt-pie { flex-wrap: wrap; }
+    .lectura .flujo { grid-template-columns: 1fr; }
+    .lectura .flujo li { font-size: 1rem; }
+    .lectura .flujo li strong { font-size: 1.1rem; }
+  </style>
+</head>
+<body data-curso="tecnologia-sociedad" data-formato="investigar" data-ronda1="Democracia" data-ronda2="Desconectarse">
+<div class="barra-lectura">
+  <a href="../index.html">Volver al curso</a>
+  <button type="button" class="boton" data-alternar-tema>Modo oscuro</button>
+</div>
+<main class="escenario">
+
+  <section class="diapositiva portada">
+    <div class="portada-panel">
+      <span>Semana</span>
+      <span class="semana-numero">6</span>
+      <span>de 7</span>
+    </div>
+    <div class="portada-texto">
+      <p class="curso">Tecnología y Sociedad</p>
+      <h1>Redes sociales</h1>
+      <p class="objetivo">Qué son, qué nos dan y qué nos quitan. Del caso Cambridge Analytica a la limpieza digital: investigar con IA y debatir si las redes fortalecen la democracia y si hay que dejarlas para estar bien.</p>
+      <p class="fecha">Miércoles 2 de diciembre · 19:00</p>
+      <div class="recorrido-completo"></div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Plan de hoy</h2>
+    <ol class="plan">
+      <li data-bloque="puente">Tu tiempo de pantalla de ayer. Pista del Aprendizaje Práctico.</li>
+      <li data-bloque="panorama">Qué son las redes, sus tipos, ventajas, riesgos y la desconexión.</li>
+      <li data-bloque="caso">Cambridge Analytica: el video y qué pasó después.</li>
+      <li data-bloque="investigar1">Cada uno investiga un caso de redes y política.</li>
+      <li data-bloque="debate1">¿Las redes fortalecen o debilitan la democracia?</li>
+      <li data-bloque="investigar2">Cada uno investiga un estudio o una medida sobre el uso de redes.</li>
+      <li data-bloque="debate2">¿Hay que dejar las redes o basta con usarlas mejor?</li>
+      <li data-bloque="cierre">Repaso, Aprendizaje Autónomo 2 y lo que viene.</li>
+    </ol>
+  </section>
+
+  <!-- ============ PUENTE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="puente">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Mira en tu teléfono el tiempo de pantalla de ayer y escribe en el chat solo el número de horas.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Para el Aprendizaje Práctico de este domingo</h2>
+    <p class="pista">Esta semana el cuestionario pide sobre todo definiciones y listas: qué son las redes sociales, sus características, los dos tipos, sus ventajas y riesgos. Y de la segunda parte: las señales de que las usas en exceso o en «modo automático», qué es la limpieza digital y cuánto dura una pausa que ya sirve. Todo está en el Panorama y en el repaso del final.</p>
+    <p class="nota">Una pista, no la pregunta. El cuestionario vence el domingo 6 de diciembre, el mismo día que el Aprendizaje Autónomo 2.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿Cuánto tiempo de pantalla?</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Mira los números del chat. ¿Cuál es el más alto? ¿Y el más común?</p>
+        <ul class="ideas compactas">
+          <li data-paso="1"><span>En el iPhone: <strong>Ajustes → Tiempo en pantalla</strong>. En Android: <strong>Ajustes → Bienestar digital</strong>.</span></li>
+          <li data-paso="2"><span>Mira también <strong>cuántas veces desbloqueaste</strong> el teléfono y qué aplicación encabeza la lista.</span></li>
+        </ul>
+      </div>
+      <div data-paso="3">
+        <h3>Guárdalo para hoy</h3>
+        <p>En la segunda ronda debatimos si para estar bien hay que dejar las redes o basta con usarlas mejor. Tu número es tu primer dato.</p>
+        <p class="nota">Nadie tiene que decir su nombre: el número basta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANORAMA ============ -->
+
+  <section class="diapositiva bloque" data-bloque="panorama">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>El tema completo: qué son las redes, qué nos dan, qué riesgos traen y por qué algunos deciden dejarlas.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿Qué son las redes sociales?</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Plataformas digitales formadas por <strong>comunidades de personas</strong> con intereses, actividades o relaciones en común, como la amistad o el trabajo.</p>
+        <p data-paso="1">Son una <mark>herramienta en línea para mantenerse en contacto</mark> con compañeros, familiares, socios, clientes o consumidores, y hacer nuevos amigos. Su finalidad puede ser <mark>social, empresarial o ambas</mark>.</p>
+        <p data-paso="2">Son ya <strong>parte integral de nuestras vidas</strong>: nos conectan y comunican con las personas de nuestro entorno, y nos mantienen al día con las noticias.</p>
+      </div>
+      <div data-paso="3">
+        <h3>Sus características</h3>
+        <ul>
+          <li>Son una <mark>comunidad virtual</mark> masiva.</li>
+          <li>Se usan desde <mark>computadoras, tabletas o dispositivos móviles</mark>.</li>
+          <li>Son <strong>gratuitas</strong>, aunque muchas cobran por más funciones.</li>
+          <li>Dan información <strong>en tiempo real</strong>.</li>
+          <li>Cada usuario tiene su <strong>perfil</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Dos tipos de redes</h2>
+    <div class="dos-columnas">
+      <div data-paso="1">
+        <h3>Horizontales o genéricas</h3>
+        <p><mark>No tienen una temática determinada</mark>: su función es <strong>comunicar y entretener</strong>.</p>
+        <p>Ejemplos: Facebook, Twitter (hoy X).</p>
+      </div>
+      <div data-paso="2">
+        <h3>Verticales</h3>
+        <p>Giran en torno a <mark>un interés de los usuarios</mark>: música, deporte, fotografía, lectura o trabajo.</p>
+        <p>Ejemplos: Flickr, LinkedIn.</p>
+      </div>
+    </div>
+    <p class="nota" data-paso="3">Etecé (2021). Piensa en la red que más usas: ¿es horizontal o vertical? Escríbelo en el chat.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que nos dan</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span><mark>Disponibilidad y conectividad:</mark> conectarse con personas de todo el mundo, sin importar dónde estén.</span></li>
+      <li data-paso="2"><span><mark>Información mundial:</mark> noticias en tiempo real, aunque no todo lo que circula es confiable.</span></li>
+      <li data-paso="3"><span><strong>Mayor comunicación:</strong> instantánea, desde el teléfono o la computadora.</span></li>
+      <li data-paso="4"><span><mark>Marketing de marca:</mark> las empresas promocionan sus productos o servicios y se conectan con sus clientes. Para un emprendedor, son el lugar para anunciar y encontrar clientes.</span></li>
+      <li data-paso="5"><span><mark>Desestresantes:</mark> entretenimiento, «me gusta», comentarios, fotos y videos.</span></li>
+      <li data-paso="6"><span>Un <strong>lugar de encuentro</strong> para personas con intereses similares, además de mantener el contacto con amigos y familiares.</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que nos quitan</h2>
+    <div class="dos-columnas" style="grid-template-columns: 1fr 1.35fr">
+      <div>
+        <h3>Desventajas (Prasanna, 2023)</h3>
+        <ul class="compacta-lista">
+          <li data-paso="1">Fotos o videos filtrados para un uso indebido.</li>
+          <li data-paso="1">Dudas sobre la privacidad de los datos.</li>
+          <li data-paso="1">Más ciberacoso.</li>
+          <li data-paso="1">Distracción grave y adicción.</li>
+          <li data-paso="1">Trastornos del sueño.</li>
+        </ul>
+      </div>
+      <div data-paso="2">
+        <h3>Riesgos del uso excesivo</h3>
+        <ul class="compacta-lista">
+          <li><mark>Adicción</mark>, sobre todo en niños y adolescentes.</li>
+          <li>Daño al <mark>bienestar emocional y físico</mark>.</li>
+          <li>Menos <mark>interacciones físicas</mark>.</li>
+          <li><mark>Noticias falsas</mark>.</li>
+          <li><strong>Ciberdelitos:</strong> perfiles vulnerables a <em>hackers</em> que buscan datos para cometer fraude.</li>
+          <li><strong>Seguridad:</strong> datos en riesgo cuando se <mark>comparten sin controlar quién los ve</mark>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Redes sociales y elecciones</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>Las redes ya influyen en cómo los ciudadanos eligen a sus autoridades. Son una herramienta muy poderosa de campaña para llegar a quien está pendiente de ellas.</span></li>
+      <li data-paso="2"><span>Permiten <strong>un mensaje distinto para cada tipo de persona</strong>, dirigido y en formatos distintos: un potencial que ningún otro medio tiene.</span></li>
+      <li data-paso="3"><span>¿Eso es bueno o malo? Lo vemos con un caso real en un momento.</span></li>
+    </ul>
+    <p class="nota" data-paso="3">Lectura del curso: Vlaicu (BID), «¿Las redes sociales están transformando las elecciones en América Latina?». <a href="https://blogs.iadb.org/ideas-que-cuentan/es/las-redes-sociales-estan-transformando-las-elecciones-en-america-latina/">Leer</a></p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>«¿Seguro que quieres dejarlo?»</h2>
+    <div class="dos-columnas">
+      <div>
+        <ul class="ideas compactas">
+          <li data-paso="1"><span>Las apps sociales pueden <strong>enganchar al cerebro con descargas intermitentes de dopamina</strong>. Los algoritmos aprenden qué nos intriga o nos molesta para mostrarnos más.</span></li>
+          <li data-paso="2"><span>Un estudio encontró que la <strong>mitad de los adolescentes</strong> mostraba algún signo de «uso problemático». El efecto depende de cada persona: la Asociación Americana de Psicología recomienda <strong>moderación</strong> (Hunter, 2023).</span></li>
+          <li data-paso="3"><span><strong>FOMO</strong> (<em>fear of missing out</em>): la ansiedad por perderse lo que los demás están viviendo. Se suma la presión por el «me gusta» y por mostrarse siempre feliz.</span></li>
+        </ul>
+      </div>
+      <div data-paso="4">
+        <h3>Dos señales de alerta</h3>
+        <p><strong>Modo automático:</strong> <mark>saltar de publicación en publicación</mark>, de video en video o de red en red durante horas, y no recordar lo que viste hace unos minutos.</p>
+        <p><strong>Uso excesivo:</strong> <mark>revisar las plataformas con frecuencia</mark>, sentir el dispositivo como una extensión de las manos y <mark>dormirse mirando la pantalla</mark>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>La limpieza digital</h2>
+    <div class="dos-columnas">
+      <div>
+        <p>Es el primer paso para cambiar el estilo de vida: <mark>tomar conciencia y comprometerse con un cambio de comportamiento</mark> (Santos, 2023). No es borrar fotos ni vaciar el teléfono.</p>
+        <p data-paso="1">Una <mark>pausa de una semana</mark> basta para notar beneficios en la salud mental (Lambert et al., 2022): más <strong>autocontrol</strong>, <mark>conciencia del tiempo de uso</mark> y <mark>espacio para otras actividades</mark>.</p>
+      </div>
+      <div data-paso="2">
+        <h3>Lo que recomiendan los expertos</h3>
+        <ul class="compacta-lista">
+          <li><mark>Apps que miden el uso</mark> y avisan al llegar a un límite.</li>
+          <li><mark>Usar los dispositivos solo cuando es necesario</mark>.</li>
+          <li>Leer o escuchar música antes de dormir.</li>
+          <li>No usarlos al comer, conducir o conversar.</li>
+          <li>Desactivar las notificaciones.</li>
+          <li>Caminar y practicar pasatiempos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASO EN VIVO ============ -->
+
+  <section class="diapositiva bloque" data-bloque="caso">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Cambridge Analytica: cómo unos «me gusta» se convirtieron en perfiles de personalidad.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Cómo Cambridge Analytica analizó a millones de usuarios de Facebook</h2>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/7831NGClsrM" title="Cómo Cambridge Analytica analizó la personalidad de millones de usuarios de Facebook (BBC Mundo)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <p class="nota">BBC Mundo (4 min y medio). Es un video recomendado del curso. <a href="https://www.youtube.com/watch?v=7831NGClsrM">Ver en YouTube</a></p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>De un «me gusta» a un anuncio hecho para ti</h2>
+    <ol class="flujo">
+      <li data-paso="1"><strong>1 · Un test</strong>Una aplicación de personalidad en Facebook. Quien la usaba daba acceso a sus datos y a los de sus amigos.</li>
+      <li data-paso="2"><strong>2 · Un perfil</strong>Con los «me gusta» se estimaba la personalidad de cada persona.</li>
+      <li data-paso="3"><strong>3 · Un mensaje</strong>Anuncios políticos distintos según el perfil: microsegmentación.</li>
+      <li data-paso="4"><strong>4 · Sin saberlo</strong>La mayoría nunca usó la aplicación ni aceptó ese uso de sus datos.</li>
+    </ol>
+    <p data-paso="5">Es lo que vimos la semana pasada: la era digital permite construir <mark>perfiles que combinan información psicológica y social</mark>. Y es la <strong>preocupación de seguridad</strong> del panorama: datos compartidos sin control sobre quién los ve.</p>
+  </section>
+
+  <section class="diapositiva">
+    <h2>¿Qué pasó después? Se lo preguntamos a la IA</h2>
+    <pre class="prompt largo" id="prompt-caso">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: ¿Las redes sociales fortalecen o debilitan la democracia?
+Mi tema: <mark>las consecuencias del caso Cambridge Analytica: multas, cambios en Facebook y leyes</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">Antes de creerle: ¿existe la fuente?, ¿quién la publica?, ¿de qué año es?, ¿dice lo que la IA afirma?</p>
+      <button type="button" class="boton" data-copiar-de="prompt-caso">Copiar prompt</button>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que sí está verificado</h2>
+    <table class="tabla compacta">
+      <thead><tr><th>Año</th><th>Qué pasó</th><th>Fuente</th></tr></thead>
+      <tbody>
+        <tr data-paso="1"><td>2018 (marzo)</td><td>The Guardian, The Observer y The New York Times publican el caso, con el testimonio de un exempleado.</td><td>The Guardian, 2018</td></tr>
+        <tr data-paso="2"><td>2018 (abril)</td><td>Facebook estima que se compartieron indebidamente los datos de hasta <strong>87 millones</strong> de personas.</td><td>Facebook (Meta), 2018</td></tr>
+        <tr data-paso="3"><td>2018 (mayo)</td><td>Cambridge Analytica anuncia su cierre.</td><td>BBC, 2018</td></tr>
+        <tr data-paso="4"><td>2018 (octubre)</td><td>El regulador británico de datos multa a Facebook con <strong>500 000 libras</strong>, el máximo que permitía la ley anterior.</td><td>ICO, 2018</td></tr>
+        <tr data-paso="5"><td>2019 (julio)</td><td>La Comisión Federal de Comercio de EE. UU. impone a Facebook una sanción de <strong>5000 millones de dólares</strong> por violar la privacidad de sus usuarios.</td><td>FTC, 2019</td></tr>
+      </tbody>
+    </table>
+    <p class="nota" data-paso="6">Si la IA te dio otras cifras, compáralas con estas. Una multa grande, ¿fortalece la democracia o llega demasiado tarde?</p>
+  </section>
+
+  <!-- ============ RONDA 1 · INVESTIGAR ============ -->
+
+  <section class="diapositiva bloque" data-bloque="investigar1">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Elige un tema de la lista. El prompt está en la siguiente diapositiva y en el chat.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 1 · Redes y democracia</h2>
+    <p class="pregunta-ronda">¿Las redes sociales fortalecen o debilitan la democracia?</p>
+    <p>Elige <strong>uno</strong> de estos temas:</p>
+    <ol class="pool">
+      <li>La Primavera Árabe (2010–2011) y las redes sociales.</li>
+      <li>WhatsApp y la desinformación en las elecciones de Brasil de 2018.</li>
+      <li>Facebook y la violencia contra los rohinyás en Myanmar.</li>
+      <li>TikTok en las campañas electorales de América Latina.</li>
+      <li>Los verificadores de datos, como Ecuador Chequea.</li>
+      <li>La Ley de Servicios Digitales de la Unión Europea.</li>
+    </ol>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 1 · Tu prompt</h2>
+    <pre class="prompt largo" id="prompt-r1">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: ¿Las redes sociales fortalecen o debilitan la democracia?
+Mi tema: <mark>[ESCRIBE AQUÍ EL TEMA QUE ELEGISTE DE LA LISTA]</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">Comprueba la fuente y pega tu ficha en el chat antes de que termine el tiempo.</p>
+      <button type="button" class="boton" data-copiar-de="prompt-r1">Copiar prompt</button>
+      <button class="temporizador" type="button" data-minutos="10" aria-label="Temporizador de la ronda 1"></button>
+    </div>
+  </section>
+
+  <!-- ============ DEBATE 1 ============ -->
+
+  <section class="diapositiva bloque" data-bloque="debate1">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Las fichas ya están en el chat. ¿Quién abre? Activa el micrófono o escribe «yo».</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Debate · ¿Fortalecen o debilitan la democracia?</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Postura A · La fortalecen</h3>
+        <p>Dan voz a quien no la tenía, permiten organizarse y denunciar, y acercan a los candidatos a los ciudadanos.</p>
+      </div>
+      <div>
+        <h3>Postura B · La debilitan</h3>
+        <p>Difunden noticias falsas, encierran a cada uno con quienes piensan igual y permiten manipular con mensajes hechos a la medida.</p>
+      </div>
+    </div>
+    <ul class="ideas compactas" data-paso="1">
+      <li><span>Argumenta con <strong>tu ficha</strong> o con la de un compañero: di de dónde sale el dato. Sin consultar la IA en vivo.</span></li>
+      <li><span>Responde a la <strong>mejor evidencia del otro lado</strong>. También vale un punto intermedio: ¿qué tendría que cambiar?</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que dice el texto</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>Las redes dan un potencial de comunicación que <strong>ningún otro medio tiene</strong>: un mensaje distinto para cada tipo de persona.</span></li>
+      <li data-paso="2"><span>Pero también traen <mark>noticias falsas</mark> y <strong>preocupaciones de seguridad</strong>: datos compartidos sin control sobre quién los ve. Cambridge Analytica juntó las dos cosas.</span></li>
+      <li data-paso="3"><span>En la semana 5 vimos que la sabiduría convencional teme que la tecnología debilite la vida cívica y nos encierre en grupos que solo reafirman lo que ya creemos. ¿Las redes la confirman o la desmienten?</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ RONDA 2 · INVESTIGAR ============ -->
+
+  <section class="diapositiva bloque" data-bloque="investigar2">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Segunda ronda: ¿dejar las redes o usarlas mejor? Recuerda tu tiempo de pantalla.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 2 · Dejar o moderar</h2>
+    <p class="pregunta-ronda">Para estar bien, ¿hay que dejar las redes sociales o basta con usarlas mejor?</p>
+    <p>Elige <strong>uno</strong> de estos temas:</p>
+    <ol class="pool">
+      <li>El estudio de una semana sin redes sociales (Lambert et al., 2022).</li>
+      <li>Limitar las redes a 30 minutos al día (Hunt et al., 2018).</li>
+      <li>Desactivar Facebook durante cuatro semanas (Allcott et al., 2020).</li>
+      <li>El aviso del Surgeon General de EE. UU. sobre redes y salud mental (2023).</li>
+      <li>Australia prohíbe las redes sociales a menores de 16 años.</li>
+      <li>Las demandas contra Meta por el diseño adictivo de Instagram.</li>
+    </ol>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Ronda 2 · Tu prompt</h2>
+    <pre class="prompt largo" id="prompt-r2">Eres mi asistente de investigación para un debate universitario en Ecuador.
+Pregunta del debate: Para estar bien, ¿hay que dejar las redes sociales o basta con usarlas mejor?
+Mi tema: <mark>[ESCRIBE AQUÍ EL TEMA QUE ELEGISTE DE LA LISTA]</mark>
+
+1. Busca 4 evidencias concretas sobre mi tema: datos, estadísticas o casos reales. Que no todas apoyen la misma postura. Para cada una escribe qué dice (máximo 2 frases), quién la publica, el año y el enlace. Usa solo fuentes que existan; si no estás seguro de una, dilo.
+2. Pregúntame cuál de las 4 me parece más importante para mi postura y por qué. Espera mi respuesta.
+3. Con mi respuesta, escribe una ficha de máximo 35 palabras, sin decir mi postura, con este formato:
+FICHA · [tema] · [dato o caso en una frase] · Fuente: [quién], [año]</pre>
+    <div class="prompt-pie">
+      <p class="nota">Comprueba la fuente y pega tu ficha en el chat antes de que termine el tiempo.</p>
+      <button type="button" class="boton" data-copiar-de="prompt-r2">Copiar prompt</button>
+      <button class="temporizador" type="button" data-minutos="10" aria-label="Temporizador de la ronda 2"></button>
+    </div>
+  </section>
+
+  <!-- ============ DEBATE 2 ============ -->
+
+  <section class="diapositiva bloque" data-bloque="debate2">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>¿Quién abre? Activa el micrófono o escribe «yo».</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Debate · ¿Dejarlas o usarlas mejor?</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Postura A · Hay que dejarlas</h3>
+        <p>Están diseñadas para engancharnos: la fuerza de voluntad no alcanza. Desconectarse, aunque sea un tiempo, es lo que de verdad cambia el hábito.</p>
+      </div>
+      <div>
+        <h3>Postura B · Basta con usarlas mejor</h3>
+        <p>Nos conectan, informan y dan trabajo. Dejarlas tiene costos: quedarse fuera. Lo que hace falta es moderar y poner límites.</p>
+      </div>
+    </div>
+    <ul class="ideas compactas" data-paso="1">
+      <li><span>Argumenta con una ficha del chat o con tu tiempo de pantalla. Sin consultar la IA en vivo.</span></li>
+      <li><span>¿Lo que funciona para un adulto funciona igual para un adolescente?</span></li>
+    </ul>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Lo que dice el texto</h2>
+    <ul class="ideas compactas">
+      <li data-paso="1"><span>Muchas personas siguen en las redes porque crean comunidad y conexiones significativas: son <strong>una nueva plaza pública</strong>. Otras deciden desconectarse para siempre.</span></li>
+      <li data-paso="2"><span>Los expertos recomiendan <strong>moderación</strong> y, como paso concreto, una <mark>pausa de una semana</mark> y la <mark>limpieza digital</mark>.</span></li>
+      <li data-paso="3"><span>Su conclusión: hay que <strong>modificar nuestra relación con la tecnología para usarla sin ser esclavos de ella</strong>. Usarlas de forma responsable mejora la salud mental y física.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+
+  <section class="diapositiva bloque" data-bloque="cierre">
+    <span class="numero"></span>
+    <div class="bloque-texto">
+      <h2></h2>
+      <p class="minutos"></p>
+      <p>Lo que debes poder explicar el domingo, y el Aprendizaje Autónomo 2.</p>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Repaso: lo que debes poder explicar</h2>
+    <div class="dos-columnas">
+      <ul>
+        <li>Qué son las <strong>redes sociales</strong>, su finalidad y sus <strong>características</strong>.</li>
+        <li>La diferencia entre redes <strong>horizontales</strong> y <strong>verticales</strong>, con ejemplos.</li>
+        <li>Sus <strong>ventajas</strong>, cómo las usan las empresas y los emprendedores, y para qué nos sirven en la vida.</li>
+        <li>Sus <strong>riesgos</strong>: adicción, bienestar, interacción física, noticias falsas, ciberdelitos y seguridad de los datos.</li>
+      </ul>
+      <ul>
+        <li>Las señales del <strong>modo automático</strong> y del <strong>uso excesivo</strong>.</li>
+        <li>Qué es la <strong>limpieza digital</strong> y qué recomiendan los expertos para hacerla.</li>
+        <li>Cuánto dura una <strong>pausa</strong> que ya sirve y qué beneficios trae.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="diapositiva">
+    <h2>Antes de irnos</h2>
+    <ul class="cierre-lista">
+      <li><span class="que">Este domingo, 6 dic</span><span>Aprendizaje Práctico de la semana 6 y <strong>Aprendizaje Autónomo 2</strong> (<a href="../ver.html?f=entregas/aa2.md">guía</a>). Cambridge Analytica y tus fichas son casos con fuente para el folleto y el informe.</span></li>
+      <li><span class="que">Si ves la grabación</span><span>Haz una ronda por tu cuenta: elige un tema de cualquiera de las dos listas, usa el prompt, comprueba la fuente y escribe un párrafo con tu postura, tu ficha y la mejor evidencia del otro lado. Suma tu tiempo de pantalla de ayer.</span></li>
+      <li><span class="que">Próxima semana</span><span>Tecnologías que cambian el mundo y tendencias (miércoles 9 de diciembre). Antes, usa el <a href="../ver.html?f=semana-07/tutor.md">tutor de la semana 7</a>.</span></li>
+      <li><span class="que">Trabajo final</span><span>Evaluación en Contacto con el Docente, el domingo 13 de diciembre (<a href="../ver.html?f=entregas/ecd.md">guía</a>).</span></li>
+    </ul>
+  </section>
+
+</main>
+<script src="../assets/secuencia.js"></script>
+<script src="../assets/presentacion.js"></script>
+</body>
+</html>
